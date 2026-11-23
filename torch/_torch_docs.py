@@ -5909,6 +5909,27 @@ Args:
 )
 
 add_docstr(
+    torch.is_neg,
+    r"""
+is_neg(input) -> (bool)
+
+Returns True if the :attr:`input` is a negated tensor, i.e. its negative bit is set to `True`.
+
+Args:
+    {input}
+
+Example::
+
+    >>> x = torch.tensor([-1 + 1j, -2 + 2j, 3 - 3j])
+    >>> torch.is_neg(x)
+    False
+    >>> y = x.conj().imag
+    >>> torch.is_neg(y)
+    True
+""".format(**common_args),
+)
+
+add_docstr(
     torch.is_nonzero,
     r"""
 is_nonzero(input) -> (bool)
